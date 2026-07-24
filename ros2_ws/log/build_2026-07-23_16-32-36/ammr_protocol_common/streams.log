@@ -1,0 +1,15 @@
+[1.331s] Invoking command in '/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/build --no-deps symlink_data
+[1.605s] running develop
+[1.758s] running egg_info
+[1.759s] writing ammr_protocol_common.egg-info/PKG-INFO
+[1.760s] writing dependency_links to ammr_protocol_common.egg-info/dependency_links.txt
+[1.760s] writing requirements to ammr_protocol_common.egg-info/requires.txt
+[1.760s] writing top-level names to ammr_protocol_common.egg-info/top_level.txt
+[1.764s] reading manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+[1.765s] writing manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+[1.767s] running build_ext
+[1.768s] Creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages/ammr-protocol-common.egg-link (link to .)
+[1.769s] 
+[1.769s] Installed /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common
+[1.769s] running symlink_data
+[1.865s] Invoked command in '/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common' returned '0': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/build --no-deps symlink_data

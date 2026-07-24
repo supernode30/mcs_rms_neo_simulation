@@ -1,0 +1,3 @@
+[console_scripts]
+ammr_client_node = ammr_client.ros2_node:main
+ammr_client_sim = ammr_client.client_app:main

@@ -1,0 +1,20 @@
+running develop
+running egg_info
+creating ammr_protocol_common.egg-info
+writing ammr_protocol_common.egg-info/PKG-INFO
+writing dependency_links to ammr_protocol_common.egg-info/dependency_links.txt
+writing requirements to ammr_protocol_common.egg-info/requires.txt
+writing top-level names to ammr_protocol_common.egg-info/top_level.txt
+writing manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+reading manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+writing manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages/ammr-protocol-common.egg-link (link to .)
+
+Installed /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common
+running symlink_data
+creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index
+creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index
+creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index/packages
+symbolically linking /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/resource/ammr_protocol_common -> /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index/packages
+symbolically linking /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/package.xml -> /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ammr_protocol_common

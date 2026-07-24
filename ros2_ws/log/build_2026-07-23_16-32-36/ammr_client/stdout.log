@@ -1,0 +1,16 @@
+running develop
+running egg_info
+writing ammr_client.egg-info/PKG-INFO
+writing dependency_links to ammr_client.egg-info/dependency_links.txt
+writing entry points to ammr_client.egg-info/entry_points.txt
+writing requirements to ammr_client.egg-info/requires.txt
+writing top-level names to ammr_client.egg-info/top_level.txt
+reading manifest file 'ammr_client.egg-info/SOURCES.txt'
+writing manifest file 'ammr_client.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/supernode30/mcs_system/ros2_ws/install/ammr_client/lib/python3.10/site-packages/ammr-client.egg-link (link to .)
+Installing ammr_client_node script to /home/supernode30/mcs_system/ros2_ws/install/ammr_client/lib/ammr_client
+Installing ammr_client_sim script to /home/supernode30/mcs_system/ros2_ws/install/ammr_client/lib/ammr_client
+
+Installed /home/supernode30/mcs_system/ros2_ws/build/ammr_client
+running symlink_data

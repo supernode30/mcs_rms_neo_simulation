@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>v_amr</name>
+  <version>0.4.0</version>
+  <description>
+    가짜 AMR. Hills AMR 컨트롤러 API v1.2 (UDP) 를 흉내낸다.
+    fake 모드(v_amr_fake, ROS2 불필요)와 real 모드(v_amr_bridge, 실제 Nav2 시뮬레이션을
+    Hills UDP 로 노출)를 같은 HTTP+UDP 인터페이스로 제공한다.
+  </description>
+  <maintainer email="dev@example.com">AMMR dev team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <!-- v_amr_bridge(real 모드) 전용 의존성. v_amr_fake 는 이 의존성 없이도 동작한다. -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

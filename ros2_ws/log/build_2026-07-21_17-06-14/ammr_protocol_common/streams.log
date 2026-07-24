@@ -1,0 +1,22 @@
+[0.919s] Invoking command in '/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/build --no-deps symlink_data
+[1.114s] running develop
+[1.243s] running egg_info
+[1.243s] creating ammr_protocol_common.egg-info
+[1.244s] writing ammr_protocol_common.egg-info/PKG-INFO
+[1.244s] writing dependency_links to ammr_protocol_common.egg-info/dependency_links.txt
+[1.244s] writing requirements to ammr_protocol_common.egg-info/requires.txt
+[1.245s] writing top-level names to ammr_protocol_common.egg-info/top_level.txt
+[1.245s] writing manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+[1.246s] reading manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+[1.247s] writing manifest file 'ammr_protocol_common.egg-info/SOURCES.txt'
+[1.249s] running build_ext
+[1.249s] Creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages/ammr-protocol-common.egg-link (link to .)
+[1.250s] 
+[1.250s] Installed /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common
+[1.250s] running symlink_data
+[1.250s] creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index
+[1.250s] creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index
+[1.250s] creating /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index/packages
+[1.251s] symbolically linking /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/resource/ammr_protocol_common -> /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ament_index/resource_index/packages
+[1.251s] symbolically linking /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/package.xml -> /home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/share/ammr_protocol_common
+[1.325s] Invoked command in '/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common' returned '0': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/ammr_protocol_common/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/ammr_protocol_common/build --no-deps symlink_data

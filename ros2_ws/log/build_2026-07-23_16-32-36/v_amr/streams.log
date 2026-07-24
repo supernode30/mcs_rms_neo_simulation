@@ -1,0 +1,18 @@
+[1.330s] Invoking command in '/home/supernode30/mcs_system/ros2_ws/build/v_amr': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/v_amr/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/v_amr/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/v_amr/build --no-deps symlink_data
+[1.591s] running develop
+[1.744s] running egg_info
+[1.744s] writing v_amr.egg-info/PKG-INFO
+[1.745s] writing dependency_links to v_amr.egg-info/dependency_links.txt
+[1.745s] writing entry points to v_amr.egg-info/entry_points.txt
+[1.745s] writing requirements to v_amr.egg-info/requires.txt
+[1.745s] writing top-level names to v_amr.egg-info/top_level.txt
+[1.749s] reading manifest file 'v_amr.egg-info/SOURCES.txt'
+[1.750s] writing manifest file 'v_amr.egg-info/SOURCES.txt'
+[1.753s] running build_ext
+[1.753s] Creating /home/supernode30/mcs_system/ros2_ws/install/v_amr/lib/python3.10/site-packages/v-amr.egg-link (link to .)
+[1.754s] Installing v_amr_bridge script to /home/supernode30/mcs_system/ros2_ws/install/v_amr/lib/v_amr
+[1.755s] Installing v_amr_fake script to /home/supernode30/mcs_system/ros2_ws/install/v_amr/lib/v_amr
+[1.755s] 
+[1.755s] Installed /home/supernode30/mcs_system/ros2_ws/build/v_amr
+[1.755s] running symlink_data
+[1.813s] Invoked command in '/home/supernode30/mcs_system/ros2_ws/build/v_amr' returned '0': PYTHONPATH=/home/supernode30/mcs_system/ros2_ws/build/v_amr/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/supernode30/mcs_system/ros2_ws/install/v_amr/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/supernode30/mcs_system/ros2_ws/build/v_amr/build --no-deps symlink_data

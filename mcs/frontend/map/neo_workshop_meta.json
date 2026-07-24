@@ -1,0 +1,22 @@
+{
+  "resolution": 0.05,
+  "origin": [
+    -6.4,
+    -10.45,
+    0.0
+  ],
+  "width": 254,
+  "height": 305,
+  "image": "neo_workshop_crop.png",
+  "negate": 0,
+  "occupied_thresh": 0.65,
+  "free_thresh": 0.196,
+  "source_full_map_px": [
+    4000,
+    4000
+  ],
+  "crop_offset_px": [
+    1872,
+    1904
+  ]
+}

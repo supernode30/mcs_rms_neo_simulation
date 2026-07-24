@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMMR 통합 관제 시스템 가이드</title>
+<style>
+  :root{
+    --bg:#E8ECE9;
+    --surface:#F6F8F6;
+    --surface-2:#EEF2EF;
+    --border:#D6DDD8;
+    --text:#242A28;
+    --text-muted:#5B6663;
+    --teal:#2F6B66;
+    --teal-bg:#DCE9E6;
+    --slate:#45607C;
+    --slate-bg:#E0E6EC;
+    --amber:#9C7530;
+    --amber-bg:#F1E6D2;
+    --red:#A34B3E;
+    --red-bg:#F2E0DA;
+    --code-bg:#252A2A;
+    --code-text:#DCE3DD;
+    --code-muted:#8B958F;
+    --radius:10px;
+    --sidebar-w:250px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.62;
+    font-size:15px;
+  }
+  a{color:var(--teal);}
+  h1,h2,h3,h4{font-weight:700;letter-spacing:-0.01em;color:var(--text);}
+  code, pre{font-family:'SFMono-Regular','Consolas','Liberation Mono',Menlo,monospace;}
+  code{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    padding:1px 6px;
+    border-radius:5px;
+    font-size:0.88em;
+    color:#3A4340;
+  }
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:16px 18px;
+    border-radius:var(--radius);
+    overflow-x:auto;
+    font-size:13px;
+    line-height:1.65;
+    margin:14px 0;
+  }
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:1em;}
+  .cm{color:var(--code-muted);}
+
+  /* ---- Layout ---- */
+  .shell{display:flex;min-height:100vh;max-width:1320px;margin:0 auto;}
+  nav.sidebar{
+    width:var(--sidebar-w);
+    flex-shrink:0;
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    overflow-y:auto;
+    padding:28px 18px;
+    border-right:1px solid var(--border);
+  }
+  nav.sidebar .brand{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  nav.sidebar .brand-sub{
+    font-size:12px;
+    color:var(--text-muted);
+    margin-bottom:26px;
+  }
+  nav.sidebar ul{list-style:none;padding:0;margin:0;}
+  nav.sidebar li{margin-bottom:2px;}
+  nav.sidebar a{
+    display:block;
+    padding:8px 10px;
+    border-radius:7px;
+    color:var(--text-muted);
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:500;
+  }
+  nav.sidebar a:hover{background:var(--surface-2);color:var(--text);}
+  nav.sidebar a.active{background:var(--teal-bg);color:var(--teal);}
+  nav.sidebar .nav-group-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-muted);
+    margin:18px 10px 6px;
+    font-weight:700;
+  }
+
+  main{flex:1;min-width:0;padding:40px 56px 100px;}
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  section h2{
+    font-size:23px;
+    margin:0 0 6px;
+    display:flex;align-items:center;gap:10px;
+  }
+  section > .section-desc{color:var(--text-muted);font-size:13.5px;margin-bottom:22px;max-width:720px;}
+  h3{font-size:17px;margin:30px 0 10px;}
+  h4{font-size:14.5px;margin:20px 0 8px;color:var(--text);}
+  p{margin:10px 0;}
+  ul,ol{padding-left:22px;}
+  li{margin:4px 0;}
+
+  header.hero{
+    padding:52px 56px 34px;
+    border-bottom:1px solid var(--border);
+  }
+  header.hero .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:10px;
+  }
+  header.hero h1{font-size:30px;margin:0 0 10px;}
+  header.hero .lead{color:var(--text-muted);font-size:14.5px;max-width:640px;}
+  header.hero .meta-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+
+  /* ---- Cards / badges ---- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .card + .card{margin-top:12px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+  .badge{
+    display:inline-flex;align-items:center;
+    font-size:11.5px;font-weight:700;
+    padding:2px 9px;border-radius:20px;
+    white-space:nowrap;
+  }
+  .badge-done{background:var(--teal-bg);color:var(--teal);}
+  .badge-guide{background:var(--amber-bg);color:var(--amber);}
+  .badge-gap{background:var(--red-bg);color:var(--red);}
+  .badge-sys{background:var(--slate-bg);color:var(--slate);}
+
+  .callout{
+    border-radius:var(--radius);
+    padding:14px 18px;
+    border:1px solid var(--border);
+    background:var(--surface-2);
+    font-size:13.5px;
+  }
+  .callout.warn{background:var(--amber-bg);border-color:#E3D2AA;}
+  .callout.gap{background:var(--red-bg);border-color:#E2C1B7;}
+  .callout strong{display:block;margin-bottom:4px;font-size:13px;}
+
+  /* ---- Tables ---- */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.3px;}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+  th{
+    background:var(--surface-2);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--text-muted);
+    font-weight:700;
+  }
+  tr:last-child td{border-bottom:none;}
+  td.mono, th.mono{font-family:'SFMono-Regular',Menlo,monospace;font-size:12.3px;}
+  .status-cell{white-space:nowrap;}
+
+  /* ---- Diagram ---- */
+  .diagram-wrap{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    margin:18px 0;
+  }
+  .diagram-caption{font-size:12.5px;color:var(--text-muted);margin-top:8px;text-align:center;}
+  svg text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,sans-serif;}
+  .n-title{font-size:12.5px;font-weight:700;fill:var(--text);}
+  .n-sub{font-size:10.6px;fill:var(--text-muted);}
+  .n-tag{font-size:9.6px;fill:var(--text-muted);}
+  .edge-label{font-size:10px;fill:var(--text-muted);}
+  .box{stroke-width:1.2;}
+  .box-teal{fill:var(--teal-bg);stroke:#B9D2CC;}
+  .box-slate{fill:var(--slate-bg);stroke:#C4CFDA;}
+  .box-amber{fill:var(--amber-bg);stroke:#DFC79A;}
+  .box-neutral{fill:var(--surface-2);stroke:var(--border);}
+  .edge{stroke:#9AA6A0;stroke-width:1.3;fill:none;}
+  .edge-dash{stroke:#9AA6A0;stroke-width:1.2;fill:none;stroke-dasharray:4 3;}
+
+  footer{padding:30px 56px;color:var(--text-muted);font-size:12.5px;border-top:1px solid var(--border);}
+
+  @media (max-width:840px){
+    .shell{flex-direction:column;}
+    nav.sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--border);}
+    main{padding:30px 20px 60px;}
+    header.hero{padding:34px 20px 26px;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="brand">AMMR 통합 관제</div>
+  <div class="brand-sub">시스템 가이드 · 2026-07-09</div>
+  <ul>
+    <li><a href="#overview">개요</a></li>
+    <li><a href="#architecture">전체 통신 구조</a></li>
+    <li><a href="#webapi">Web API 목록</a></li>
+    <li><a href="#rms-guide">RMS API 확장 가이드</a></li>
+    <li><a href="#ammr-guide">AMMR 확장 가이드</a></li>
+    <li><a href="#build">빌드 · 실행 방법</a></li>
+    <li><a href="#limits">알려진 제약사항</a></li>
+  </ul>
+  <div class="nav-group-label">참고 문서</div>
+  <ul>
+    <li><a href="#ref">원본 명세 목록</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">AMMR / MCS / RMS</div>
+  <h1>AMMR 통합 관제 시스템 가이드</h1>
+  <p class="lead">
+    MCS_AMMR_프로토콜 명세서, Hills AMR 컨트롤러 API v1.2, Hills RMS 외부연동 API v1.6,
+    그리고 나무가 AMMR 통합 관제 Front Web API(pptx) 를 기준으로 구현한 전체 스택의
+    아키텍처·API·확장 방법·빌드 절차를 정리한 문서입니다.
+  </p>
+  <div class="meta-row">
+    <span class="badge badge-done">MCS↔RMS 검증됨</span>
+    <span class="badge badge-done">MCS↔AMMR 검증됨</span>
+    <span class="badge badge-guide">ROS2 노드 구조만 확인</span>
+  </div>
+</header>
+
+<section id="overview">
+  <h2>개요</h2>
+  <p class="section-desc">전체 저장소 구성과 검증 상태 요약입니다.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>이 저장소가 담고 있는 것</h4>
+      <ul>
+        <li><strong>rms_mock</strong> — RMS 외부연동 API v1.6 목서버 (TCP:5009)</li>
+        <li><strong>mcs</strong> — MCS 서버 (FastAPI, HTTP:8000). RMS + AMMR 양쪽 클라이언트/서버 역할 동시 수행</li>
+        <li><strong>mcs/frontend</strong> — 테스트용 Front UI (<code>/ui</code>, 모니터링 + 작업 스케줄링 CRUD)</li>
+        <li><strong>ros2_ws/src/v_amr</strong> — 가짜 AMR. fake 모드(ROS2 불필요, 선형보간) /
+        real 모드(ROS2 humble, 실제 Nav2 시뮬레이션을 Hills UDP로 노출) 두 가지</li>
+        <li><strong>ros2_ws/src/ammr_protocol_common</strong> — AMMR 프로토콜 헤더/코덱 공용 라이브러리 (ament_python)</li>
+        <li><strong>ros2_ws/src/ammr_client</strong> — AMMR client (ament_python, 실제 ROS2 노드 + 로컬 검증용 시뮬레이션 진입점 포함)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>검증 상태 요약</h4>
+      <p style="margin-top:0">이 환경에서 4개 프로세스(rms_mock · v_amr · mcs · ammr_client)를 실제로
+      동시에 띄워 확인한 항목입니다.</p>
+      <ul>
+        <li><span class="badge badge-done">실측</span> RMS → v_amr(fake) 실제 목표좌표 전송 + 도착(0x1D=4) 폴링 + 속력 비례 배터리 소모</li>
+        <li><span class="badge badge-done">실측</span> 시나리오 실행 시 주행(좌표거리 기반) → 작업(action의 ctrl_value ms 그대로 대기) 반복</li>
+        <li><span class="badge badge-done">실측</span> v_amr → AmmrHandler(0x1B) → MCS → Web API 전체 파이프라인</li>
+        <li><span class="badge badge-done">실측</span> UPPR_ACT_CMD/STAT 인터록 핸드셰이크 (0x1B↔0x1C)</li>
+        <li><span class="badge badge-guide">구조만 확인</span> 실제 rclpy 노드(ammr_client_node) — 이 환경에 ROS2 humble 없음</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <h2>전체 통신 구조</h2>
+  <p class="section-desc">
+    Web Front API 문서(슬라이드 3~4, 아키텍처)를 기준으로 실제 구현된 소프트웨어 구조와
+    현장 네트워크/장비 구성을 각각 정리했습니다.
+  </p>
+
+  <h3>1. 논리 아키텍처 — 소프트웨어 계층</h3>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 960 470" width="100%" role="img" aria-label="논리 아키텍처 다이어그램">
+      <desc>MCS Front UI와 RMS Front UI가 각각 MCS Server와 RMS Server에 접속하고,
+      MCS Server는 RMS Server(TCP 5009) 및 AMMR TCP 프로토콜(포트 7000) 두 경로로
+      하위 시스템과 통신한다. AMMR 경로는 MessageDispatcher와 AmmrTCPClient를 거쳐
+      0x1A 메인제어기, 0x1B AMR, 0x1C 로봇팔 세 핸들러로 나뉘고, 각각 ROS2 Humble
+      메인제어기, Hills UDP AMR 컨트롤러, ROS2 로봇팔과 통신한다.</desc>
+
+      <!-- Tier A: Front UI -->
+      <rect class="box box-slate" x="330" y="18" width="220" height="52" rx="9"/>
+      <text class="n-title" x="440" y="40" text-anchor="middle">MCS Front UI</text>
+      <text class="n-sub" x="440" y="57" text-anchor="middle">웹 관제 화면</text>
+
+      <rect class="box box-teal" x="670" y="18" width="220" height="52" rx="9"/>
+      <text class="n-title" x="780" y="40" text-anchor="middle">RMS Front UI (Hills)</text>
+      <text class="n-sub" x="780" y="57" text-anchor="middle">벤더 제공 관제 화면</text>
+
+      <!-- Tier B: MCS Server -->
+      <rect class="box box-slate" x="290" y="108" width="360" height="60" rx="9"/>
+      <text class="n-title" x="470" y="130" text-anchor="middle">MCS Server (FastAPI)</text>
+      <text class="n-sub" x="470" y="146" text-anchor="middle">HTTP:8000 · Web API · 인메모리 State Cache</text>
+
+      <!-- Tier C: RMS Server / AMMR TCP -->
+      <rect class="box box-teal" x="70" y="204" width="260" height="58" rx="9"/>
+      <text class="n-title" x="200" y="225" text-anchor="middle">RMS Server (Hills)</text>
+      <text class="n-sub" x="200" y="242" text-anchor="middle">TCP:5009 · RMS API v1.6</text>
+
+      <rect class="box box-amber" x="380" y="204" width="510" height="58" rx="9"/>
+      <text class="n-title" x="635" y="222" text-anchor="middle">AMMR TCP Protocol · MCS AMMR 서버 (:7000)</text>
+      <text class="n-sub" x="635" y="240" text-anchor="middle">MessageDispatcher(Object_id Handler) · AmmrTCPClient(Reconnect / Heartbeat / KeepAlive)</text>
+
+      <!-- Tier D: handlers -->
+      <rect class="box box-amber" x="380" y="298" width="150" height="54" rx="8"/>
+      <text class="n-title" x="455" y="318" text-anchor="middle">MC Handler [0x1A]</text>
+      <text class="n-tag" x="455" y="334" text-anchor="middle">ROS2 Topic Rx/Tx</text>
+
+      <rect class="box box-amber" x="550" y="298" width="150" height="54" rx="8"/>
+      <text class="n-title" x="625" y="318" text-anchor="middle">AmrHandler [0x1B]</text>
+      <text class="n-tag" x="625" y="334" text-anchor="middle">HillsUDPBridge</text>
+
+      <rect class="box box-amber" x="720" y="298" width="150" height="54" rx="8"/>
+      <text class="n-title" x="795" y="318" text-anchor="middle">ArmHandler [0x1C]</text>
+      <text class="n-tag" x="795" y="334" text-anchor="middle">ROS2 Topic Rx/Tx</text>
+
+      <!-- Tier E: hardware -->
+      <rect class="box box-neutral" x="70" y="392" width="260" height="58" rx="9"/>
+      <text class="n-title" x="200" y="412" text-anchor="middle">AMR 주행 / 작업 스케줄링</text>
+      <text class="n-sub" x="200" y="429" text-anchor="middle">RMS 내부 엔진 (Zone 이동·Action 시퀀스)</text>
+
+      <rect class="box box-neutral" x="380" y="392" width="150" height="58" rx="9"/>
+      <text class="n-title" x="455" y="410" text-anchor="middle" font-size="11.5">Main Controller</text>
+      <text class="n-sub" x="455" y="425" text-anchor="middle">Jetson · ROS2 Humble</text>
+      <text class="n-tag" x="455" y="440" text-anchor="middle">AI 연산 · 시퀀스 제어</text>
+
+      <rect class="box box-neutral" x="550" y="392" width="150" height="58" rx="9"/>
+      <text class="n-title" x="625" y="410" text-anchor="middle" font-size="11.5">AMR (Hills)</text>
+      <text class="n-sub" x="625" y="425" text-anchor="middle">Moving-Q</text>
+      <text class="n-tag" x="625" y="440" text-anchor="middle">UDP 17804 / 17800</text>
+
+      <rect class="box box-neutral" x="720" y="392" width="150" height="58" rx="9"/>
+      <text class="n-title" x="795" y="410" text-anchor="middle" font-size="11.5">Robot Arm</text>
+      <text class="n-sub" x="795" y="425" text-anchor="middle">DOBOT CC262V</text>
+      <text class="n-tag" x="795" y="440" text-anchor="middle">TCP/IP · Ethernet · JsonRPC</text>
+
+      <!-- edges -->
+      <path class="edge" d="M440,70 L440,108"/>
+      <path class="edge" d="M780,70 C780,90 300,90 250,108 C230,120 210,140 200,204"/>
+      <text class="edge-label" x="640" y="86" text-anchor="middle">벤더 직결 (MCS 무관)</text>
+
+      <path class="edge" d="M400,168 C330,180 260,190 210,204"/>
+      <text class="edge-label" x="330" y="188" text-anchor="middle">TCP:5009</text>
+
+      <path class="edge" d="M540,168 C570,180 610,190 635,204"/>
+      <text class="edge-label" x="590" y="188" text-anchor="middle">TCP:7000</text>
+
+      <path class="edge" d="M200,262 L200,392"/>
+      <path class="edge" d="M455,352 L455,392"/>
+      <path class="edge" d="M625,352 L625,392"/>
+      <path class="edge" d="M795,352 L795,392"/>
+      <path class="edge" d="M540,262 L455,298"/>
+      <path class="edge" d="M635,262 L625,298"/>
+      <path class="edge" d="M730,262 L795,298"/>
+    </svg>
+    <p class="diagram-caption">MCS Server 는 RMS(TCP:5009) 와 AMMR(TCP:7000) 두 경로를 동시에 유지한다.
+    RMS Front UI 는 MCS 를 거치지 않고 RMS Server 에 직접 접속하는 벤더 화면이다.</p>
+  </div>
+
+  <h3>2. 네트워크 / 현장 장비 구성</h3>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 960 400" width="100%" role="img" aria-label="네트워크 구성도">
+      <desc>MCS 서버와 RMS 서버, KnS 와이어본딩 설비가 TCP/IP 로 연결되고, MCS 서버는
+      AMMR 프로토콜로 메인제어기 Jetson 과 TCP 연결된다. 메인제어기는 WiFi 로 AMR
+      제어기(Moving-Q), RS485 로 로봇팔(DOBOT)과 그리퍼, Ethernet 으로 영상센서와
+      연결된다. RMS 서버는 AMR 제어기와 별도로 직접 주행 제어 채널을 갖는다.</desc>
+
+      <rect class="box box-slate" x="30" y="24" width="180" height="54" rx="9"/>
+      <text class="n-title" x="120" y="46" text-anchor="middle">MCS (AIMATICS)</text>
+      <text class="n-sub" x="120" y="63" text-anchor="middle">통합 물류 제어</text>
+
+      <rect class="box box-teal" x="390" y="24" width="180" height="54" rx="9"/>
+      <text class="n-title" x="480" y="46" text-anchor="middle">RMS (힐스로보틱스)</text>
+      <text class="n-sub" x="480" y="63" text-anchor="middle">AMR 관제</text>
+
+      <rect class="box box-neutral" x="750" y="24" width="180" height="54" rx="9"/>
+      <text class="n-title" x="840" y="46" text-anchor="middle">KnS W/B 설비</text>
+      <text class="n-sub" x="840" y="63" text-anchor="middle">와이어본딩 장비</text>
+
+      <path class="edge" d="M210,51 L390,51"/>
+      <text class="edge-label" x="300" y="44" text-anchor="middle">TCP/IP</text>
+      <path class="edge" d="M570,51 L750,51"/>
+      <text class="edge-label" x="660" y="44" text-anchor="middle">TCP/IP</text>
+
+      <!-- field box -->
+      <rect x="30" y="140" width="900" height="230" rx="12" fill="none" stroke="#B9C4BE" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text class="n-tag" x="48" y="160" font-weight="700" fill="var(--text-muted)">현장 로봇 시스템</text>
+
+      <rect class="box box-amber" x="60" y="180" width="190" height="58" rx="9"/>
+      <text class="n-title" x="155" y="200" text-anchor="middle">메인 제어기</text>
+      <text class="n-sub" x="155" y="217" text-anchor="middle">Jetson · AI연산/시퀀스제어</text>
+      <text class="n-tag" x="155" y="231" text-anchor="middle">AMMR 프로토콜 클라이언트 모듈</text>
+
+      <rect class="box box-neutral" x="330" y="180" width="190" height="58" rx="9"/>
+      <text class="n-title" x="425" y="200" text-anchor="middle">AMR 제어기</text>
+      <text class="n-sub" x="425" y="217" text-anchor="middle">힐스 Moving-Q</text>
+      <text class="n-tag" x="425" y="231" text-anchor="middle">모빌리티 주행 · 베이스 관제</text>
+
+      <rect class="box box-neutral" x="600" y="180" width="190" height="58" rx="9"/>
+      <text class="n-title" x="695" y="200" text-anchor="middle">암 제어기 (그리퍼)</text>
+      <text class="n-sub" x="695" y="217" text-anchor="middle">DOBOT CC262V</text>
+      <text class="n-tag" x="695" y="231" text-anchor="middle">다관절 로봇팔 정밀 제어</text>
+
+      <rect class="box box-neutral" x="330" y="290" width="190" height="50" rx="9"/>
+      <text class="n-title" x="425" y="310" text-anchor="middle" font-size="11.5">영상 센서</text>
+      <text class="n-tag" x="425" y="326" text-anchor="middle">거리 · 영상 output</text>
+
+      <rect class="box box-neutral" x="600" y="290" width="190" height="50" rx="9"/>
+      <text class="n-title" x="695" y="310" text-anchor="middle" font-size="11.5">그리퍼</text>
+      <text class="n-tag" x="695" y="326" text-anchor="middle">RS485</text>
+
+      <!-- edges within field -->
+      <path class="edge" d="M250,209 L330,209"/>
+      <text class="edge-label" x="290" y="201" text-anchor="middle">WiFi</text>
+      <path class="edge" d="M250,225 L600,300 L600,300"/>
+      <path class="edge" d="M330,300 L330,300"/>
+      <path class="edge" d="M425,238 L425,290"/>
+      <text class="edge-label" x="450" y="266" text-anchor="middle">Ethernet</text>
+      <path class="edge" d="M250,220 C280,250 300,270 330,300"/>
+      <text class="edge-label" x="260" y="260" text-anchor="middle">LAN</text>
+      <path class="edge" d="M695,238 L695,290"/>
+      <text class="edge-label" x="720" y="266" text-anchor="middle">RS485</text>
+
+      <!-- up to MCS / RMS -->
+      <path class="edge" d="M155,180 C155,120 130,90 120,78"/>
+      <text class="edge-label" x="100" y="130" text-anchor="middle">AMMR (TCP:7000)</text>
+
+      <path class="edge-dash" d="M425,180 C425,120 460,90 470,78"/>
+      <text class="edge-label" x="500" y="130" text-anchor="middle">주행 제어 (RMS 직접)</text>
+    </svg>
+    <p class="diagram-caption">메인제어기(Jetson)에서 AMMR 프로토콜 클라이언트(ROS2 노드)가 동작하며 MCS 와
+    TCP:7000 으로 통신한다. RMS 는 AMR 제어기의 주행을 별도 채널로 직접 제어한다(점선).</p>
+  </div>
+
+  <div class="callout gap">
+    <strong>연결되지 않은 지점</strong>
+    RMS 가 AMR 을 직접 주행시키는 경로(점선)와, AMMR 이 AMR 상태를 폴링하는 경로는
+    현재 소프트웨어적으로 완전히 분리되어 있습니다. RMS 의 &quot;상부 작업 완료&quot; 판단
+    근거가 이 두 경로 중 어디서 오는지는 명세에 없어 확인이 필요합니다 (자세한 내용은
+    <a href="#limits">알려진 제약사항</a> 참고).
+  </div>
+</section>
+
+<section id="webapi">
+  <h2>Web API 목록</h2>
+  <p class="section-desc">
+    나무가 AMMR 통합 관제 Front Web API 문서 기준. 전부 MCS 서버(HTTP:8000)가 제공한다.
+  </p>
+
+  <h3>1. AMR API — <code>/api/ammr/{ammr_id}/amr/*</code></h3>
+  <table>
+    <tr><th>Method</th><th class="mono">Endpoint</th><th>설명</th><th class="status-cell">상태</th></tr>
+    <tr><td>GET</td><td class="mono">/api/ammr/{ammr_id}/amr/system</td><td>연결 상태 및 소프트웨어 버전 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/ammr/{ammr_id}/amr/navigation</td><td>실시간 위치 및 주행 상태 조회 (WS 는 미구현)</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/ammr/{ammr_id}/amr/status</td><td>속도 · 동작모드 · 위치추정 상태 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/ammr/{ammr_id}/amr/bms</td><td>배터리 잔량 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+  </table>
+  <p style="font-size:12.8px;color:var(--text-muted)">
+    응답 JSON 필드명·타입은 pptx 명세와 1:1 일치하도록 구현했습니다 (<code>status_code</code>,
+    <code>pose.theta</code>, <code>operation_mode</code> 등).
+    <strong>WS 는 의도적으로 만들지 않았습니다</strong> — 네트워크단 통신 속도를
+    3~5Hz 미만으로 제한할 예정이라, 그 정도 갱신 주기에서는 WS 의 push 이점이
+    크지 않고 폴링만으로 충분하다고 판단했습니다 (근거는
+    <a href="#limits">알려진 제약사항</a> 참고). ARM API(3) · Main PC API(4) 는
+    pptx 목차에는 있으나 슬라이드 내용이 아직 없어서, <a href="#ammr-guide">AMMR 확장
+    가이드</a> 의 패턴을 그대로 따라 추가하면 됩니다.
+  </p>
+
+  <h3>2. RMS API — <code>/api/catalog</code> · <code>/api/run</code> · <code>/api/amr</code> · <code>/api/policy</code></h3>
+  <table>
+    <tr><th>구분</th><th>Method</th><th class="mono">Endpoint</th><th>설명</th><th class="status-cell">상태</th></tr>
+    <tr><td rowspan="4">카탈로그</td><td>POST/GET</td><td class="mono">/api/catalog/actions[/{id}]</td><td>Action 등록/조회/수정/삭제</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>POST/GET</td><td class="mono">/api/catalog/units[/{id}]</td><td>Unit 등록/조회/수정/삭제</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>POST/GET</td><td class="mono">/api/catalog/scenarios[/{id}]</td><td>Scenario 등록/조회/수정/삭제</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>PUT</td><td class="mono">/api/catalog/zones/{zone_no}</td><td>Zone 메타 정보 수정</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td rowspan="4">실행</td><td>POST</td><td class="mono">/api/run/start</td><td>시나리오 구동 시작</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/run/{run_id}</td><td>Run 상태 실시간 추적</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET / POST</td><td class="mono">/api/run/active/list · /{run_id}/cancel</td><td>활성 Run 목록 조회 / 강제 취소</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/run/history/all</td><td>누적 전체 이력 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td rowspan="4">AMR 제어</td><td>POST</td><td class="mono">/api/amr/{id}/move · /halt · /suspend · /resume · /charge</td><td>이동/정지/일시중지/재개/충전 지시</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/amr · /api/amr/{id}</td><td>AMR 상태 목록 · 단일 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/amr/{id}/cached</td><td>MCS 내부 캐시 조회 (RMS 호출 없음)</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET</td><td class="mono">/api/amr/zones/list</td><td>전체 Zone 인프라 조회</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td rowspan="3">정책 / 시스템</td><td>GET/PUT</td><td class="mono">/api/policy/charge</td><td>배터리 자동충전 정책 조회/수정</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET/PUT</td><td class="mono">/api/policy/run-config</td><td>실행 타임아웃 설정 조회/수정</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+    <tr><td>GET/POST</td><td class="mono">/api/system/health · /heartbeat · /events</td><td>생존 확인 · 하트비트 · 이벤트 로그</td><td class="status-cell"><span class="badge badge-done">구현됨</span></td></tr>
+  </table>
+
+  <h3>테스트 Front UI — <code>/ui</code></h3>
+  <p>
+    위 API 전체를 실제로 눌러볼 수 있는 테스트 콘솔을 <code>mcs/frontend</code> 에 만들어
+    MCS 서버가 <code>/ui</code> 경로로 같이 서빙합니다(빌드 도구 없는 순수 HTML/JS).
+    이 환경에서 Playwright 로 실제 브라우저에 띄워 시나리오 생성→실행→진행률/좌표
+    실시간 갱신→에러 토스트까지 전부 동작 확인했습니다.
+  </p>
+  <div class="grid-2">
+    <div class="card">
+      <h4>모니터링 페이지</h4>
+      <ul>
+        <li>RMS 관점(주행상태·배터리·현재 Zone·진행중 시나리오) / AMMR 관점(실측 좌표·속도·위치추정·배터리) 나란히 표시</li>
+        <li>AMR 제어: 이동(Zone 드롭다운) · 정지 · 일시중지 · 재개 · 충전 귀환 버튼</li>
+        <li>Run 실행 폼(시나리오 드롭다운) + 활성 Run 진행률 바 + 취소 버튼</li>
+        <li>최근 이벤트 로그, RMS/AMMR 연결 상태 배지, 폴링 주기 조절(250ms~3s)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>작업 스케줄링 페이지</h4>
+      <ul>
+        <li>Action / Unit / Scenario 등록·조회·수정·삭제 (체크박스로 하위 항목 선택)</li>
+        <li>Zone type/label 수정, 배터리·실행 정책 조회/수정, Run 누적 이력 조회</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>프론트엔드 개발자가 알아야 할 것</strong>
+    <p style="margin:4px 0 8px;font-size:13px">
+      실제로 이 API로 테스트 UI를 만들면서 발견한 것들을 정리하고, 고칠 수 있는 것은
+      고쳤습니다.
+    </p>
+    <table style="margin:0">
+      <tr><th style="width:80px">구분</th><th>내용</th></tr>
+      <tr>
+        <td><span class="badge badge-done">고침</span></td>
+        <td><code>GET /api/catalog/units/{id}</code> 가 <code>actions</code> 를 raw ID
+        배열로 주던 걸 <code>list_units</code> 와 동일하게 이름 포함 확장형으로
+        통일했습니다(<code>rms_mock/server.py cmd_get_unit</code>). pptx 예시 자체에
+        있던 불일치였는데, 목록 조회에선 이름이 나오고 상세조회에선 안 나오는 게
+        더 헷갈린다고 판단해 확장형 쪽으로 맞췄습니다.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-done">고침</span></td>
+        <td>모든 라우트에 Pydantic <code>response_model</code> 을 붙였습니다. 이제
+        <code>/docs</code>(Swagger UI, 인터넷 연결 필요)와 <code>/openapi.json</code>
+        에서 각 엔드포인트의 정확한 응답 타입을 바로 확인할 수 있고, 이 스펙으로
+        타입 있는 클라이언트를 자동 생성(openapi-typescript 등)할 수도 있습니다.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-guide">의도적 유지</span></td>
+        <td><strong>unit 등록/수정 응답만</strong> 여전히 <code>actions</code> 를 ID
+        배열로 에코합니다 — pptx 의 create_unit 예시가 그렇게 명시되어 있어서
+        그대로 뒀습니다. 대신 응답 스키마를 <code>UnitOut</code>(조회용, 확장형)과
+        <code>UnitWriteOut</code>(등록/수정용, ID 에코)으로 분리해서, 어느 걸
+        호출하든 <code>/docs</code> 에서 정확한 모양을 바로 알 수 있게 했습니다.
+        scenario 는 등록/수정도 항상 확장형이라 이 구분이 필요 없습니다.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-guide">의도적 유지</span></td>
+        <td>응답이 pptx 의 <code>{"type":"RES","ok":true,"data":{...}}</code> 봉투가
+        아니라 <code>data</code> 안쪽만 옵니다. <code>response_model</code> 이 이제
+        정확한 unwrap 된 모양을 문서화하므로, <code>ok</code> 필드를 찾지 말고 HTTP
+        상태코드로 성공/실패를 분기하면 됩니다.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-guide">의도적 유지</span></td>
+        <td>오류는 항상 <code>{"detail":{"code","message"}}</code> — 이제 모든
+        라우트에 <code>responses={"...": ErrorResponse}</code> 를 붙여서 이것도
+        <code>/docs</code> 에 나옵니다.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-guide">구조상 불가피</span></td>
+        <td><code>amr_id</code>(RMS 채널, <code>/api/amr/*</code>) vs
+        <code>ammr_id</code>(AMMR 채널, <code>/api/ammr/{ammr_id}/amr/*</code>) —
+        서로 다른 두 시스템을 가리키는 진짜 다른 개념이라 이름을 통일할 수 없습니다.
+        대신 <code>/docs</code> 에서 태그를 <strong>amr-control (RMS 채널)</strong> /
+        <strong>amr-telemetry (AMMR 채널)</strong> 로 나눠서 최소한 그룹은
+        헷갈리지 않게 했습니다.</td>
+      </tr>
+    </table>
+    <p style="margin:8px 0 0;font-size:13px">
+      결론: 이제 <code>/docs</code> 하나만 보고 개발해도 됩니다. 여전히 남은 3가지
+      (unit 만의 예외, envelope 없음, amr_id/ammr_id 구분)는 스펙상 의도된 것이라
+      이름/모양을 강제로 통일하지 않았고, 대신 스키마로 명확히 문서화해뒀습니다.
+    </p>
+  </div>
+</section>
+
+<section id="rms-guide">
+  <h2>RMS API 확장 가이드</h2>
+  <p class="section-desc">
+    RMS 쪽은 이미 API 가 전부 구현되어 있으므로, 이 섹션은 <strong>같은 패턴으로 새
+    엔드포인트를 추가하는 방법</strong>을 보여줍니다. 모든 라우터는 동일한 3단 구조를
+    따릅니다: <code>router 함수</code> → <code>deps.call_rms()</code> → <code>RmsClient.request()</code>.
+  </p>
+
+  <h3>구조</h3>
+  <div class="card">
+    <table>
+      <tr><th>파일</th><th>역할</th></tr>
+      <tr><td class="mono">mcs/app/rms_client.py</td><td>RMS TCP 프레임 인코딩/디코딩, REQ/RES 매칭, 재접속</td></tr>
+      <tr><td class="mono">mcs/app/deps.py</td><td><code>call_rms()</code> — RmsClientError → HTTPException(§6 오류코드 매핑)</td></tr>
+      <tr><td class="mono">mcs/app/routers/*.py</td><td>실제 HTTP 라우트. 전부 <code>call_rms(rms, "command", args)</code> 한 줄 패턴</td></tr>
+    </table>
+  </div>
+
+  <h3>예시 — 새 RMS 커맨드를 REST 엔드포인트로 추가하기</h3>
+  <p>RMS 가 <code>set_led_pattern</code> 이라는 새 커맨드를 v1.7 에서 추가했다고 가정합니다.</p>
+  <pre><code><span class="cm"># mcs/app/routers/amr.py 에 추가</span>
+<span class="cm">class</span> LedPatternReq(BaseModel):
+    pattern: str
+
+<span class="cm">@router.post("/{amr_id}/led")</span>
+<span class="cm">async def</span> set_led_pattern(amr_id: int, body: LedPatternReq, rms=Depends(get_rms_client)):
+    <span class="cm">"""신규 RMS 커맨드 연동 예시."""</span>
+    <span class="cm">return await</span> call_rms(rms, "set_led_pattern", {"amr_id": amr_id, "pattern": body.pattern})</code></pre>
+  <p style="font-size:13px;color:var(--text-muted)">
+    이게 전부입니다 — 프레임 인코딩·재접속·오류코드 매핑은 <code>rms_client.py</code>/<code>deps.py</code>
+    가 이미 처리하므로, 새 라우트는 커맨드 이름과 인자만 지정하면 됩니다.
+  </p>
+
+  <h3>새 오류 코드가 추가된 경우</h3>
+  <pre><code><span class="cm"># mcs/app/deps.py</span>
+_STATUS_MAP = {
+    <span class="cm">"BAD_REQUEST": 400,</span>
+    <span class="cm">"NOT_FOUND": 404,</span>
+    <span class="cm">"CONFLICT": 409,</span>
+    "LED_UNSUPPORTED": 422,   <span class="cm">&larr; 새 코드는 여기 한 줄만 추가</span>
+    <span class="cm">...</span>
+}</code></pre>
+</section>
+
+<section id="ammr-guide">
+  <h2>AMMR 확장 가이드</h2>
+  <p class="section-desc">
+    실제로 pptx 의 AMR API 4종(<code>/api/ammr/{ammr_id}/amr/*</code>)을 이 가이드와
+    동일한 절차로 새로 추가하고 검증했습니다. ARM API · Main PC API 를 추가할 때도
+    아래 4단계를 그대로 따르면 됩니다.
+  </p>
+
+  <h3>구조</h3>
+  <div class="card">
+    <table>
+      <tr><th>파일</th><th>역할</th></tr>
+      <tr><td class="mono">mcs/app/ammr_server.py</td><td>AMMR client 접속을 받는 TCP 서버. 프레임 디코딩 + 캐시 갱신 + 5초 요약 로그</td></tr>
+      <tr><td class="mono">mcs/app/ammr_decode.py</td><td>(object_id, msg_id) → payload 디코더. 새 msg_id 를 여기 딕셔너리에 등록</td></tr>
+      <tr><td class="mono">mcs/app/state.py</td><td><code>ammr_robots[robot_id]</code> — robot_id 별 오브젝트 캐시 + 연결/heartbeat 상태</td></tr>
+      <tr><td class="mono">mcs/app/routers/ammr.py</td><td>캐시를 pptx JSON 스키마로 매핑해서 내려주는 REST 라우트</td></tr>
+    </table>
+  </div>
+
+  <h3>4단계 — 새 msg_id 를 Web API 로 노출하기</h3>
+
+  <h4>① ammr_protocol_common/message_ids.py 에 msg_id 확인/추가</h4>
+  <pre><code><span class="cm"># 이미 있는 것을 그대로 사용하거나, 없으면 여기에 새 msg_id 를 추가</span>
+<span class="cm">class</span> ArmStatus:
+    CATEGORY = ArmCategory.ARM_STATUS
+    CURRENT_STATION = 0x0381
+    <span class="cm"># ...</span></code></pre>
+
+  <h4>② mcs/app/ammr_decode.py 에 디코더 추가</h4>
+  <pre><code><span class="cm">def</span> _arm_station(p):
+    names = {1: "IN", 2: "OUT", 3: "WB1", 4: "WB2"}
+    v = p[0] <span class="cm">if</span> p <span class="cm">else</span> 0
+    <span class="cm">return</span> {"station": v, "station_name": names.get(v, str(v))}
+
+_DECODERS = {
+    <span class="cm">...</span>
+    (ObjectId.ARM, ArmStatus.CURRENT_STATION): _arm_station,  <span class="cm">&larr; 한 줄 등록</span>
+}</code></pre>
+
+  <h4>③ (필요 시) mcs/app/state.py — 이미 robot_id 별로 범용 저장되므로 대부분 수정 불필요</h4>
+  <pre><code><span class="cm"># AmmrServer 가 프레임을 받을 때마다 자동으로 호출됨 (이미 구현됨, 수정 불필요)</span>
+state.update_ammr(header.robot_id, "arm", "current_station", decoded)</code></pre>
+
+  <h4>④ mcs/app/routers/ammr.py 에 REST 라우트 추가</h4>
+  <p>실제로 추가했던 <code>amr/bms</code> 예시 (그대로 복사해서 패턴만 바꾸면 됩니다):</p>
+  <pre><code><span class="cm">@router.get("/{ammr_id}/amr/bms")</span>
+<span class="cm">async def</span> amr_bms(ammr_id: int):
+    <span class="cm">"""1-4. 배터리 잔량 조회."""</span>
+    amr = _amr_view(ammr_id)          <span class="cm">&larr; state.ammr_objects(ammr_id)["amr"] 를 안전하게 반환</span>
+    batt = amr.get("battery_status", {})
+    chg = amr.get("charging_status", {})
+    <span class="cm">return</span> {
+        "battery_level": batt.get("battery_percent", 0.0),
+        "charging_status": 1 <span class="cm">if</span> chg.get("charging") <span class="cm">else</span> 0,
+    }</code></pre>
+
+  <div class="callout">
+    <strong>실측 결과</strong>
+    위 4단계로 추가한 4개 엔드포인트를 이 환경에서 v_amr + ammr_client 를 띄운 채로
+    호출한 결과: <code>{"robot_id":1,"version":"v0.4","connection":{"is_connected":true,...}}</code>
+    처럼 pptx 스키마와 정확히 일치하는 실제 데이터가 반환되는 것을 확인했습니다.
+  </div>
+
+  <h3>0x1A/0x1C 를 실제 ROS2 노드에 연결하기</h3>
+  <p>
+    <code>ammr_client</code> 는 이제 <code>ros2_ws/src/ammr_client</code> 아래 정식
+    ament_python 패키지입니다. 두 개의 진입점을 제공합니다.
+  </p>
+  <table>
+    <tr><th>진입점</th><th>어댑터</th><th>용도</th><th class="status-cell">검증</th></tr>
+    <tr><td class="mono">ammr_client_sim</td><td>SimNodeAdapter</td><td>ROS2 없이 로컬 검증/CI</td><td class="status-cell"><span class="badge badge-done">실측 완료</span></td></tr>
+    <tr><td class="mono">ammr_client_node</td><td>Ros2NodeAdapter</td><td>실제 ROS2 humble 배포 (<code>ros2 run</code>)</td><td class="status-cell"><span class="badge badge-guide">구조만 확인</span></td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--text-muted)">
+    <code>Ros2NodeAdapter</code> 는 현재 <code>std_msgs/String</code> + JSON 직렬화로
+    최소 구현되어 있습니다. 실제 v_mc/v_arm 패키지의 <code>.msg</code> 타입이 정해지면
+    <code>ammr_client/ros_adapter.py</code> 의 publish/subscribe 부분만 그 타입으로
+    교체하면 됩니다 — 핸들러/프로토콜 로직(<code>rx_bindings.py</code>/<code>tx_bindings.py</code>)은
+    전혀 손댈 필요가 없습니다(어댑터 인터페이스로 이미 분리되어 있음).
+  </p>
+</section>
+
+<section id="build">
+  <h2>빌드 · 실행 방법</h2>
+  <p class="section-desc">
+    총 4개 프로세스로 구성됩니다. 아래 순서대로 띄우면 됩니다. 포트가 겹치지 않는 한
+    전부 같은 머신에서 실행 가능합니다.
+  </p>
+
+  <table>
+    <tr><th>프로세스</th><th>포트</th><th>역할</th></tr>
+    <tr><td class="mono">rms_mock</td><td class="mono">TCP 5009</td><td>RMS 목서버 (시나리오 스케줄링 — v_amr에 실제 목표 전송+도착 폴링)</td></tr>
+    <tr><td class="mono">v_amr</td><td class="mono">HTTP 8080 · UDP 17804 / 17800</td><td>가짜 AMR (목표수신 + Hills 프로토콜 상태조회/변수조작)</td></tr>
+    <tr><td class="mono">mcs</td><td class="mono">HTTP 8000 · TCP 5009(클라이언트) · TCP 7000(서버)</td><td>MCS FastAPI 서버</td></tr>
+    <tr><td class="mono">ammr_client</td><td class="mono">TCP 7000(클라이언트) · UDP 17804/17800(클라이언트)</td><td>AMMR 브릿지 (ROS2 노드 또는 sim)</td></tr>
+  </table>
+
+  <h3>1) RMS 목서버</h3>
+  <pre><code>cd rms_mock
+python3 server.py</code></pre>
+
+  <h3>2) v_amr (가짜 AMR) — fake 또는 real 모드</h3>
+  <pre><code>pip install -e ros2_ws/src/v_amr
+
+<span class="cm"># fake 모드 (ROS2 없이, 이 환경에서 전체 검증 완료)</span>
+v_amr_fake --auth-hex 00000000000000000000000000000000 --move-speed 0.4
+
+<span class="cm"># real 모드 (실제 ROS2 humble + Nav2 시뮬레이션 필요, colcon build 후)</span>
+ros2 run v_amr v_amr_bridge</code></pre>
+
+  <h3>3) MCS 서버</h3>
+  <p><code>ammr_protocol_common</code> 은 순수 파이썬(표준 라이브러리만 사용)이라
+  ROS2 없이 pip 로만 설치하면 됩니다.</p>
+  <pre><code>pip install -e ros2_ws/src/ammr_protocol_common
+cd mcs
+pip install -r requirements.txt
+export RMS_HOST=127.0.0.1 RMS_PORT=5009 AMMR_HOST=0.0.0.0 AMMR_PORT=7000
+python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000</code></pre>
+
+  <h3>4) AMMR client</h3>
+  <p><strong>ROS2 없이 로컬 검증할 때</strong> (SimNodeAdapter, 이 환경에서 전체 파이프라인 검증 완료):</p>
+  <pre><code>pip install -e ros2_ws/src/ammr_client
+ammr_client_sim \
+    --mcs-host 127.0.0.1 --mcs-port 7000 \
+    --amr-udp-host 127.0.0.1 --auth-hex 00000000000000000000000000000000 \
+    --robot-id 1</code></pre>
+
+  <p><strong>실제 ROS2 humble 환경에서 배포할 때</strong> (colcon):</p>
+  <pre><code>cd ros2_ws
+colcon build --symlink-install
+source install/setup.bash
+
+ros2 run ammr_client ammr_client_node --ros-args \
+    -p mcs_host:=127.0.0.1 -p mcs_port:=7000 \
+    -p amr_udp_host:=127.0.0.1 -p auth_hex:='"00000000000000000000000000000000"' \
+    -p robot_id:=1
+
+<span class="cm"># 또는 launch 파일로</span>
+ros2 launch ammr_client ammr_client.launch.py robot_id:=1</code></pre>
+
+  <p style="font-size:13px;color:var(--text-muted)">
+    <code>--poll-interval</code>(기본 0.1초=10Hz) 이 MCS 캐시 갱신 주기를 결정합니다.
+    네트워크단 통신 속도를 3~5Hz 로 낮출 계획이면 <code>--poll-interval 0.2</code>~
+    <code>0.33</code> 로 값만 바꾸면 되고, 프론트 폴링 주기도 그에 맞추면 됩니다
+    (Web API 는 폴링 전용으로 설계했습니다 — 근거는 <a href="#limits">알려진 제약사항</a> 참고).
+  </p>
+
+  <h3>동작 확인</h3>
+  <p style="font-size:13px;color:var(--text-muted)">
+    브라우저로 <code>http://localhost:8000/ui/</code> 접속 — 별도 빌드/서버 없이
+    MCS 가 정적 파일로 같이 서빙합니다.
+  </p>
+  <pre><code>curl http://localhost:8000/api/ammr/1/amr/system
+curl http://localhost:8000/api/ammr/1/amr/navigation
+curl http://localhost:8000/api/ammr/1/amr/status
+curl http://localhost:8000/api/ammr/1/amr/bms
+
+curl -X POST http://localhost:8000/api/run/start \
+     -H "Content-Type: application/json" \
+     -d '{"amr_id": 1, "scenario_id": 1}'</code></pre>
+</section>
+
+<section id="limits">
+  <h2>알려진 제약사항</h2>
+
+  <div class="grid-2">
+    <div class="callout gap">
+      <strong>RMS의 &quot;상부작업완료&quot; 판단 경로 불명확</strong>
+      RMS v1.6 명세는 move_to_zone/run_scenario 전제조건으로 &quot;외부 시스템의
+      상차/하차 완료&quot;를 요구하지만, 이를 RMS 에 보고하는 API 가 명세에 없습니다.
+      MCS↔AMMR 경로(UPPR_ACT_CMD/STAT)와 MCS↔RMS 경로는 현재 소프트웨어적으로
+      완전히 분리되어 있어, 실제 연동 전 RMS 팀 확인이 필요합니다.
+    </div>
+    <div class="callout warn">
+      <strong>ROS2 humble 미검증</strong>
+      이 개발 환경은 네트워크 제약으로 ROS2 설치가 불가능합니다.
+      <code>ammr_client_node</code>(실제 rclpy 노드)는 구조·문법만 확인했고,
+      <code>ammr_client_sim</code>(SimNodeAdapter)으로 동일한 핸들러 로직 전체를
+      검증했습니다. 실배포 전 <code>Ros2NodeAdapter</code> 연결부만 실 ROS2 환경에서
+      확인하면 됩니다.
+    </div>
+    <div class="callout gap">
+      <strong>(실제 ROS2 환경에서 발견·수정됨) launch 파라미터 YAML 8진수 오추론</strong>
+      <code>auth_hex</code> 기본값이 전부 <code>0</code>으로 된 문자열이라, ROS2
+      launch 가 파라미터를 임시 YAML 파일로 넘길 때 YAML 1.1 규칙상 8진수 정수
+      <code>0</code>으로 잘못 해석되어 <code>InvalidParameterTypeException</code> 이
+      났습니다. <code>launch/ammr_client.launch.py</code> 에서
+      <code>ParameterValue(..., value_type=str)</code> 로 타입을 명시해서 고쳤습니다.
+      <code>ros2 run</code> 으로 <code>-p auth_hex:=...</code> 직접 넘길 때도 같은
+      문제가 나므로, <code>-p auth_hex:='"00000...0"'</code> 처럼 따옴표를 겹쳐서
+      넘겨야 합니다(문서의 실행 예시에 반영함).
+    </div>
+    <div class="callout warn">
+      <strong>0x1A(메인제어기) payload 스키마 가정</strong>
+      TASK/CONFIG 메시지 payload 는 명세에 상세 바이트 레이아웃이 없어 최소 스키마로
+      가정 구현했습니다 (<code>handlers/main_controller/protocol_mapping.py</code> 주석 참고).
+      실제 명세가 확정되면 이 파일만 교체하면 됩니다.
+    </div>
+    <div class="callout">
+      <strong>WS(실시간 스트리밍)는 의도적으로 미채택</strong>
+      pptx 의 <code>navigation</code>/<code>status</code> 는 &quot;GET 또는 WS&quot;로
+      명시되어 있지만, 네트워크단 통신 속도를 3~5Hz 미만으로 제한할 예정이라 WS 의
+      push 이점이 크지 않다고 판단해 폴링(GET)만 제공하기로 결정했습니다. 프론트
+      폴링 주기는 AMMR client 의 <code>--poll-interval</code>(기본 100ms) 갱신
+      주기에 맞추면 됩니다 — 이후 3~5Hz 로 낮추면 <code>--poll-interval 0.2~0.33</code>
+      로 값만 바꾸면 되고, 프론트/서버 코드 변경은 필요 없습니다.
+      (필요해지면 <code>AmmrServer</code> 가 프레임을 받을 때마다
+      <code>state.update_ammr()</code> 직후 브로드캐스트를 추가하는 식으로 언제든
+      확장 가능합니다.)
+    </div>
+  </div>
+</section>
+
+<section id="ref">
+  <h2>원본 명세 목록</h2>
+  <table>
+    <tr><th>문서</th><th>버전</th><th>범위</th></tr>
+    <tr><td>MCS_AMMR_프로토콜 명세서</td><td>v0.4</td><td>MCS↔AMMR client 요구사항, 0x1A/0x1B/0x1C 오브젝트 체계</td></tr>
+    <tr><td>Hills AMR 컨트롤러 상부로봇 연동 API 명세서</td><td>v1.2</td><td>AMR 컨트롤러 UDP 프로토콜 (17804 상태조회 / 17800 변수조작)</td></tr>
+    <tr><td>Hills RMS 외부연동시스템 API 명세서</td><td>v1.6</td><td>MCS↔RMS TCP:5009 REQ/RES/EVT 프로토콜</td></tr>
+    <tr><td>나무가 AMMR 통합 관제 Front Web API</td><td>26.07.06</td><td>MCS 가 제공해야 하는 HTTP Web API 전체 목록</td></tr>
+  </table>
+</section>
+
+</main>
+</div>
+
+<footer>
+  AMMR 통합 관제 시스템 가이드 · 이 문서에 표시된 코드 스니펫은 실제 저장소 코드에서
+  발췌했으며, 별도 표시가 없는 한 이 환경에서 직접 실행/검증했습니다.
+</footer>
+
+<script>
+  // 사이드바 활성 링크 표시 (스크롤 위치 기준)
+  const links = document.querySelectorAll('nav.sidebar a[href^="#"]');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const setActive = () => {
+    let current = sections[0];
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top - 80 <= 0) current = s;
+    }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current.id));
+  };
+  document.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+</script>
+</body>
+</html>

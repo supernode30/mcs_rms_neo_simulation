@@ -1,0 +1,9 @@
+source;share/v_amr/hook/pythonpath.ps1
+source;share/v_amr/hook/pythonpath.dsv
+source;share/v_amr/hook/pythonpath.sh
+source;share/v_amr/hook/ament_prefix_path.ps1
+source;share/v_amr/hook/ament_prefix_path.dsv
+source;share/v_amr/hook/ament_prefix_path.sh
+source;../../build/v_amr/share/v_amr/hook/pythonpath_develop.ps1
+source;../../build/v_amr/share/v_amr/hook/pythonpath_develop.dsv
+source;../../build/v_amr/share/v_amr/hook/pythonpath_develop.sh

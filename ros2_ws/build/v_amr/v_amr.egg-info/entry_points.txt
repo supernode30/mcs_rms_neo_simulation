@@ -1,0 +1,4 @@
+[console_scripts]
+v_amr_bridge = v_amr.ros2_bridge_node:main
+v_amr_fake = v_amr.simulator:main
+

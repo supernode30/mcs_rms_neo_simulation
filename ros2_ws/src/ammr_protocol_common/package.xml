@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ammr_protocol_common</name>
+  <version>0.4.0</version>
+  <description>
+    AMMR 프로토콜(0x1A 메인제어기 / 0x1B AMR / 0x1C 로봇팔) 헤더·코덱·식별자 공용 라이브러리.
+    순수 파이썬(표준 라이브러리만 사용, rclpy 비의존)이라 ammr_client(ROS2 노드)와
+    MCS(FastAPI, ROS2 무관)양쪽에서 동일 소스를 공유해서 쓸 수 있다.
+  </description>
+  <maintainer email="dev@example.com">AMMR dev team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

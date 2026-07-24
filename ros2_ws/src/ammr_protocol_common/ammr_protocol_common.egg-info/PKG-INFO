@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: ammr_protocol_common
+Version: 0.4.0
+Summary: AMMR 프로토콜(0x1A/0x1B/0x1C) 헤더/코덱/식별자 공용 라이브러리
+Maintainer: AMMR dev team
+Maintainer-email: dev@example.com
+License: Proprietary
+Requires-Dist: setuptools
+Dynamic: license
+Dynamic: maintainer
+Dynamic: maintainer-email
+Dynamic: requires-dist
+Dynamic: summary

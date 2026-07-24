@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMMR 통신 테스트 콘솔</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-title">AMMR 통신 테스트 콘솔</span>
+    <span class="brand-sub">RMS ↔ MCS ↔ AMMR</span>
+  </div>
+  <div class="header-right">
+    <a href="/dashboard/" class="btn ghost small" title="풀스크린 디지털트윈 모니터링 대시보드로 이동">← 대시보드</a>
+    <span id="rms-badge" class="conn-badge muted">RMS 확인중</span>
+    <span id="ammr-badge" class="conn-badge muted">AMMR 확인중</span>
+    <label class="poll-label">폴링
+      <select id="poll-interval">
+        <option value="250">250ms</option>
+        <option value="500">500ms</option>
+        <option value="1000">1s</option>
+        <option value="2000">2s</option>
+        <option value="3000">3s</option>
+      </select>
+    </label>
+    <button id="settings-btn" class="btn ghost small" title="설정">⚙ 설정</button>
+  </div>
+</header>
+
+<div id="settings-panel" class="settings-panel hidden">
+  <label class="field-label">API Base URL (비워두면 same-origin)</label>
+  <input id="base-url-input" type="text" placeholder="예: http://localhost:8000 (비워두면 현재 페이지와 동일 서버)">
+</div>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="monitoring">모니터링</button>
+  <button class="tab-btn" data-tab="map">지도</button>
+  <button class="tab-btn" data-tab="scheduling">작업 스케줄링</button>
+</nav>
+
+<main id="view" class="view"></main>
+
+<div id="toast-root" class="toast-root"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

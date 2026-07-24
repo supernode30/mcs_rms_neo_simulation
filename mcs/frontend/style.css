@@ -1,0 +1,214 @@
+:root{
+  --bg:#08090c;
+  --surface:#101218;
+  --surface-2:#161922;
+  --border:#233046;
+  --text:#ffffff;
+  --text-muted:#c3cbdc;
+  --teal:#3aa0ff;
+  --teal-bg:rgba(58,160,255,.14);
+  --slate:#7ec2f0;
+  --slate-bg:rgba(126,194,240,.14);
+  --amber:#ffc247;
+  --amber-bg:rgba(255,194,71,.14);
+  --red:#ff6161;
+  --red-bg:rgba(255,97,97,.14);
+  --radius:4px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:linear-gradient(165deg, #14161c 0%, #08090c 55%, #0b0d14 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+}
+h2,h3,h4{margin:0 0 10px;font-weight:700;letter-spacing:-0.01em;}
+h2{font-size:20px;}
+h3{font-size:15px;}
+h4{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;}
+p{margin:4px 0;}
+.muted{color:var(--text-muted);}
+.small{font-size:12px;}
+.mono{font-family:'SFMono-Regular',Menlo,Consolas,monospace;}
+.hidden{display:none !important;}
+
+/* ---- Header ---- */
+.app-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 24px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.brand-title{font-weight:700;font-size:16px;margin-right:8px;}
+.brand-sub{color:var(--text-muted);font-size:12.5px;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.conn-badge{
+  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;
+  background:var(--surface-2);color:var(--text-muted);
+}
+.conn-badge.ok{background:var(--teal-bg);color:var(--teal);}
+.conn-badge.error{background:var(--red-bg);color:var(--red);}
+.conn-badge.muted{background:var(--surface-2);color:var(--text-muted);}
+.poll-label{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px;}
+
+.settings-panel{
+  padding:12px 24px;background:var(--surface-2);border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;gap:6px;max-width:520px;
+}
+.settings-panel input{width:100%;}
+
+/* ---- Tabs ---- */
+.tabs{
+  display:flex;gap:4px;padding:10px 24px 0;background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.tab-btn{
+  border:none;background:none;padding:10px 16px;font-size:13.5px;font-weight:600;
+  color:var(--text-muted);cursor:pointer;border-radius:8px 8px 0 0;
+}
+.tab-btn:hover{background:var(--surface-2);}
+.tab-btn.active{background:var(--surface);color:var(--teal);border:1px solid var(--border);border-bottom:1px solid var(--surface);margin-bottom:-1px;}
+
+.view{padding:22px 24px 60px;max-width:1200px;margin:0 auto;}
+.view-header{margin-bottom:16px;}
+
+/* ---- Cards / layout ---- */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:16px;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:820px){.grid-2{grid-template-columns:1fr;}}
+.row{display:flex;align-items:center;}
+.row.gap{gap:10px;}
+.row.wrap{flex-wrap:wrap;}
+.row.between{justify-content:space-between;}
+.stack{display:flex;flex-direction:column;gap:6px;}
+
+.kv-grid{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;}
+.kv-grid .k{color:var(--text-muted);}
+.kv-grid .v{font-weight:600;}
+
+.field-label{font-size:11.5px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-top:4px;}
+
+/* ---- Form controls ---- */
+input, select{
+  font-family:inherit;font-size:13px;
+  padding:7px 10px;border:1px solid var(--border);border-radius:7px;
+  background:var(--surface-2);color:var(--text);
+}
+input.compact{padding:4px 7px;width:110px;}
+input:focus, select:focus{outline:2px solid var(--teal-bg);border-color:var(--teal);}
+
+.btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  padding:8px 14px;border-radius:7px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);cursor:pointer;
+}
+a.btn{text-decoration:none;display:inline-block;}
+.btn:hover{filter:brightness(0.97);}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+.btn.ghost{background:transparent;}
+.btn.small{padding:5px 10px;font-size:12px;}
+.btn.danger{background:var(--red-bg);border-color:rgba(255,97,97,.4);color:var(--red);}
+
+/* ---- Badges ---- */
+.badge{display:inline-flex;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;}
+.badge-ok{background:var(--teal-bg);color:var(--teal);}
+.badge-info{background:var(--slate-bg);color:var(--slate);}
+.badge-error{background:var(--red-bg);color:var(--red);}
+.badge-muted{background:var(--surface-2);color:var(--text-muted);}
+
+/* ---- Tables ---- */
+.data-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.8px;}
+.data-table th, .data-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);}
+.data-table th{font-size:11px;text-transform:uppercase;color:var(--text-muted);background:var(--surface-2);}
+.checkbox-row{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0;}
+.checkbox-label{font-size:12.5px;display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);padding:4px 9px;border-radius:6px;}
+
+/* ---- Run / progress ---- */
+.run-item{padding:10px 0;border-bottom:1px solid var(--border);}
+.run-item:last-child{border-bottom:none;}
+.progress{height:7px;background:var(--surface-2);border-radius:5px;overflow:hidden;margin-top:6px;}
+.progress-bar{height:100%;background:var(--teal);transition:width .3s;}
+
+/* ---- Log ---- */
+.log-box{max-height:260px;overflow-y:auto;font-size:12px;}
+.log-line{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border);}
+.log-tag{font-weight:700;color:var(--slate);min-width:110px;}
+
+/* ---- Map view (2D map + 3D robot 통합 씬) ---- */
+.map-layout{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;}
+.map-scene-card{flex:0 0 auto;position:relative;}
+.map3d-container{
+  border-radius:7px;border:1px solid var(--border);overflow:hidden;
+  width:100%;min-height:560px;background:#dfe4e0;cursor:grab;
+}
+.map3d-container:active{cursor:grabbing;}
+.map3d-container canvas{display:block;}
+.map-list-card{flex:1 1 320px;min-width:280px;max-height:680px;overflow-y:auto;}
+
+.robot-tooltip{
+  position:absolute;
+  transform:translate(-50%,-100%);
+  background:rgba(23,27,31,0.94);
+  backdrop-filter:blur(6px);
+  color:#EDEFEF;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:12.5px;
+  line-height:1.65;
+  pointer-events:none;
+  box-shadow:0 10px 26px rgba(0,0,0,0.32);
+  z-index:20;
+  white-space:nowrap;
+  margin-top:-10px;
+}
+.robot-tooltip::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  transform:translateX(-50%);
+  border:7px solid transparent;
+  border-top-color:rgba(23,27,31,0.94);
+}
+.robot-tooltip .tt-id{font-weight:700;color:#fff;font-size:13.5px;margin-bottom:4px;}
+.robot-tooltip .tt-row{display:flex;justify-content:space-between;gap:14px;}
+.robot-tooltip .tt-label{color:#b7c2d6;}
+.robot-tooltip .tt-speed{color:#6FD0C6;font-weight:600;}
+.robot-tooltip .tt-coord{color:#8FB8E8;font-family:'SFMono-Regular',Menlo,monospace;}
+.robot-tooltip .tt-status{font-weight:700;}
+.robot-tooltip .tt-status.moving{color:#F0B25C;}
+.robot-tooltip .tt-status.idle{color:#7BD9A5;}
+
+/* ---- AMMR 상태 게이지/타일 (모니터링) ---- */
+.gauge-row{margin-bottom:14px;}
+.gauge-box{
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface-2);border-radius:10px;padding:6px;
+}
+.stat-tile-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));
+  gap:8px;
+}
+.stat-tile{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+  padding:8px 10px;
+}
+.stat-tile-label{font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:3px;}
+.stat-tile-value{font-size:13.5px;font-weight:700;color:var(--text);}
+
+/* ---- Toasts ---- */
+.toast-root{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:999;}
+.toast{
+  background:var(--text);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;
+  opacity:0;transform:translateY(8px);transition:all .2s;max-width:360px;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast-ok{background:#2C5A50;}
+.toast-error{background:#7A3B32;}
+.toast-info{background:#33475C;}

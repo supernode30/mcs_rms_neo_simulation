@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMMR 통합관제 · 모니터링</title>
+<style>
+  :root{
+    --bg:#08090c; --panel:linear-gradient(160deg, rgba(20,22,28,.82), rgba(8,9,12,.9));
+    --panel-solid:#101218;
+    --line:#3aa0ff; --line-soft:rgba(58,160,255,.28);
+    --ink:#ffffff; --ink-soft:#c3cbdc; --ink-faint:#8b93a8;
+    --teal:#3aa0ff; --teal-soft:rgba(58,160,255,.16);
+    --amber:#ffc247; --amber-soft:rgba(255,194,71,.16);
+    --red:#ff6161; --red-soft:rgba(255,97,97,.16);
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; height:100%; overflow:hidden; font-family:var(--sans); color:var(--ink);
+    background:linear-gradient(165deg, #14161c 0%, #08090c 55%, #0b0d14 100%);
+  }
+  #twin-frame{position:fixed; inset:0; width:100%; height:100%; border:0; z-index:0; background:#08090c;}
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; height:52px; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+    background:linear-gradient(to bottom, rgba(8,9,12,.94), rgba(8,9,12,0));
+    pointer-events:none;
+  }
+  .topbar .brand{font-weight:700; font-size:14.5px; letter-spacing:.02em; pointer-events:auto;}
+  .topbar .brand .sub{color:var(--teal); font-family:var(--mono); font-size:11px; margin-left:8px;}
+  .page-toggle{display:flex; gap:6px; pointer-events:auto;}
+  .page-toggle a{
+    font-size:12.5px; padding:7px 14px; border-radius:3px; text-decoration:none; color:var(--ink-soft);
+    border:1px solid var(--line-soft); background:rgba(8,18,36,.55); transition:.15s;
+  }
+  .page-toggle a.active{background:var(--teal-soft); color:var(--teal); border-color:var(--line);}
+  .page-toggle a:hover{color:#fff;}
+
+  .hud-left, .hud-right{
+    position:fixed; top:64px; bottom:16px; width:296px; z-index:10;
+    display:flex; flex-direction:column; gap:12px; pointer-events:none;
+  }
+  .hud-left{left:16px;} .hud-right{right:16px;}
+
+  .panel{
+    pointer-events:auto; background:var(--panel); backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    border:1px solid var(--line); border-radius:4px; padding:14px 16px;
+    box-shadow:0 0 0 1px rgba(58,160,255,.10), 0 12px 28px rgba(0,0,0,.6);
+    position:relative;
+  }
+  .panel::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(to right, var(--line), transparent 70%);
+  }
+  .panel h4{
+    margin:0 0 10px; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-faint); display:flex; justify-content:space-between; align-items:center;
+  }
+  .panel.scroll{overflow-y:auto;}
+  .panel.grow{flex:1; min-height:0;}
+
+  select, .btn{
+    font-family:var(--sans); font-size:12.8px; border-radius:3px; border:1px solid var(--line-soft);
+    background:rgba(8,18,36,.7); color:var(--ink); padding:7px 10px; cursor:pointer;
+  }
+  select{width:100%; margin-bottom:8px;}
+  .btn-row{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .btn{text-align:center;}
+  .btn:hover{filter:brightness(1.15);}
+  .btn.danger{background:var(--red-soft); border-color:rgba(240,137,122,.4); color:var(--red);}
+  .btn.primary{background:var(--teal-soft); border-color:var(--line); color:var(--teal); font-weight:700;}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+
+  .kv{display:flex; justify-content:space-between; align-items:center; padding:5px 0; font-size:13px;}
+  .kv .k{color:var(--ink-faint); font-size:11.5px;}
+  .kv .v{font-weight:700; font-family:var(--mono);}
+  .badge{font-family:var(--mono); font-size:11px; padding:2px 8px; border-radius:3px; font-weight:700;}
+  .badge.MOV{background:var(--teal-soft); color:var(--teal);}
+  .badge.WAIT{background:var(--amber-soft); color:var(--amber);}
+  .badge.STP{background:rgba(147,167,189,.16); color:var(--ink-soft);}
+  .badge.ERR{background:var(--red-soft); color:var(--red);}
+
+  .log-item{font-size:11.5px; font-family:var(--mono); padding:5px 0; border-bottom:1px solid var(--line-soft); color:var(--ink-soft); word-break:break-all;}
+  .log-item .ev{color:var(--teal); font-weight:700;}
+
+  .gauge-row{display:flex; gap:16px; align-items:center; justify-content:center; margin:6px 0;}
+  .gauge-label{font-size:10.5px; color:var(--ink-faint); text-align:center; margin-top:4px;}
+  .raw-grid{display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:11.5px;}
+  .raw-grid .k{color:var(--ink-faint);}
+  .raw-grid .v{font-family:var(--mono); color:var(--ink);}
+
+  .conn-dot{width:7px; height:7px; border-radius:50%; display:inline-block; margin-right:5px; background:var(--ink-faint);}
+  .conn-dot.ok{background:var(--teal); box-shadow:0 0 6px var(--teal);}
+  .conn-dot.err{background:var(--red);}
+
+  @media (max-width:1100px){ .hud-left,.hud-right{width:250px;} }
+</style>
+</head>
+<body>
+  <iframe id="twin-frame" src="/twin/"></iframe>
+
+  <div class="topbar">
+    <div class="brand">AMMR 통합관제 <span class="sub">MONITORING</span></div>
+    <div class="page-toggle">
+      <a href="/dashboard/" class="active">모니터링</a>
+      <a href="/ui/#scheduling">작업설정</a>
+    </div>
+  </div>
+
+  <div class="hud-left">
+    <div class="panel">
+      <h4>AMR 제어 <select id="amr-select" style="width:auto;margin:0;font-size:11px;padding:3px 6px;"></select></h4>
+      <div class="btn-row">
+        <button class="btn danger" data-act="halt">비상정지</button>
+        <button class="btn" data-act="suspend">일시정지</button>
+        <button class="btn" data-act="resume">재개</button>
+        <button class="btn" data-act="charge">충전소 이동</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>Run 실행</h4>
+      <select id="scenario-select"></select>
+      <button class="btn primary" id="run-btn" style="width:100%;">Run 시작</button>
+      <div class="kv"><span class="k">진행 중 Run</span><span class="v" id="active-run">—</span></div>
+    </div>
+
+    <div class="panel grow scroll">
+      <h4>최근 이벤트 로그</h4>
+      <div id="event-log"></div>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="panel">
+      <h4><span><span class="conn-dot" id="conn-dot"></span>연결 상태</span></h4>
+      <div class="kv"><span class="k">주행 상태</span><span class="v"><span class="badge STP" id="status-badge">-</span></span></div>
+      <div class="kv"><span class="k">배터리</span><span class="v" id="battery-v">-%</span></div>
+      <div class="kv"><span class="k">현재 Zone</span><span class="v" id="zone-v">-</span></div>
+      <div class="kv"><span class="k">진행중 시나리오</span><span class="v" id="scenario-v">-</span></div>
+    </div>
+
+    <div class="panel">
+      <h4>배터리 / 헤딩</h4>
+      <div class="gauge-row">
+        <div>
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(147,167,189,.2)" stroke-width="7"/>
+            <circle id="batt-arc" cx="36" cy="36" r="30" fill="none" stroke="#3aa0ff" stroke-width="7"
+                    stroke-dasharray="188.5" stroke-dashoffset="188.5" stroke-linecap="round"
+                    transform="rotate(-90 36 36)"/>
+            <text id="batt-text" x="36" y="41" text-anchor="middle" font-size="16" fill="#ffffff" font-family="ui-monospace,monospace">-%</text>
+          </svg>
+          <div class="gauge-label">배터리</div>
+        </div>
+        <div>
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(147,167,189,.2)" stroke-width="1.5"/>
+            <line x1="36" y1="36" x2="36" y2="10" id="heading-needle" stroke="#e7b968" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="36" r="3" fill="#e7b968"/>
+          </svg>
+          <div class="gauge-label">헤딩</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>로봇 좌표 및 상태값</h4>
+      <div class="raw-grid" id="raw-grid">
+        <span class="k">위치 (x,y)</span><span class="v" id="raw-pos">-, -</span>
+        <span class="k">헤딩</span><span class="v" id="raw-theta">- rad</span>
+        <span class="k">속도</span><span class="v" id="raw-speed">- m/s</span>
+        <span class="k">각속도</span><span class="v" id="raw-avel">- rad/s</span>
+        <span class="k">내비게이션 상태</span><span class="v" id="raw-nav">-</span>
+        <span class="k">위치추정 상태</span><span class="v" id="raw-loc">-</span>
+        <span class="k">동작 모드</span><span class="v" id="raw-mode">-</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+const API = "";
+let selectedAmrId = 1;
+
+const STATUS_LABELS = {MOV:"MOVING", WAIT:"WAITING", STP:"STOPPED", ERR:"ERROR"};
+
+async function jget(url){ const r = await fetch(API+url); if(!r.ok) throw new Error(r.status); return r.json(); }
+async function jpost(url, body){ const r = await fetch(API+url, {method:"POST", headers:body?{"Content-Type":"application/json"}:{}, body: body?JSON.stringify(body):undefined}); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+function setConn(ok){ document.getElementById("conn-dot").className = "conn-dot " + (ok ? "ok" : "err"); }
+
+async function refreshAmrList(){
+  try{
+    const amrs = await jget("/api/amr");
+    const sel = document.getElementById("amr-select");
+    const prev = sel.value;
+    sel.innerHTML = amrs.map(a => `<option value="${a.amr_id}">AMR ${a.amr_id}</option>`).join("");
+    if(prev) sel.value = prev;
+    selectedAmrId = Number(sel.value || amrs[0]?.amr_id || 1);
+    setConn(true);
+  }catch(e){ setConn(false); }
+}
+
+async function refreshScenarios(){
+  try{
+    const list = await jget("/api/catalog/scenarios");
+    document.getElementById("scenario-select").innerHTML =
+      list.map(s => `<option value="${s.scenario_id}">${s.name}</option>`).join("");
+  }catch(e){}
+}
+
+function batteryColor(v){
+  if(v == null) return "#3aa0ff";
+  if(v < 20) return "#f0897a";
+  if(v < 50) return "#e7b968";
+  return "#3aa0ff";
+}
+
+async function refreshStatus(){
+  try{
+    const a = await jget(`/api/amr/${selectedAmrId}`);
+    setConn(true);
+    const badge = document.getElementById("status-badge");
+    badge.textContent = STATUS_LABELS[a.status] || a.status; badge.className = "badge " + a.status;
+    document.getElementById("battery-v").textContent = a.battery + "%";
+    document.getElementById("zone-v").textContent = a.zone_no;
+    document.getElementById("scenario-v").textContent = a.active_run_name || "—";
+
+    const circumference = 188.5;
+    const offset = circumference * (1 - a.battery/100);
+    const arc = document.getElementById("batt-arc");
+    arc.style.strokeDashoffset = offset;
+    arc.setAttribute("stroke", batteryColor(a.battery));
+    document.getElementById("batt-text").textContent = a.battery + "%";
+  }catch(e){ setConn(false); }
+
+  try{
+    const nav = await jget(`/api/ammr/${selectedAmrId}/amr/navigation`);
+    document.getElementById("raw-pos").textContent = `${nav.pose.x.toFixed(2)}, ${nav.pose.y.toFixed(2)}`;
+    document.getElementById("raw-theta").textContent = nav.pose.theta.toFixed(2) + " rad";
+    document.getElementById("raw-nav").textContent = nav.status_code;
+    const needle = document.getElementById("heading-needle");
+    const deg = -(nav.pose.theta * 180/Math.PI) ;
+    needle.setAttribute("transform", `rotate(${deg} 36 36)`);
+  }catch(e){}
+
+  try{
+    const st = await jget(`/api/ammr/${selectedAmrId}/amr/status`);
+    document.getElementById("raw-speed").textContent = st.linear_velocity.toFixed(2) + " m/s";
+    document.getElementById("raw-avel").textContent = st.angular_velocity.toFixed(2) + " rad/s";
+    document.getElementById("raw-loc").textContent = st.localization_status;
+    document.getElementById("raw-mode").textContent = st.operation_mode;
+  }catch(e){}
+}
+
+async function refreshActiveRun(){
+  try{
+    const runs = await jget("/api/run/active/list");
+    const mine = runs.find(r => r.amr_id === selectedAmrId);
+    document.getElementById("active-run").textContent = mine ? `#${mine.run_id} (${mine.step_index}/${mine.total})` : "없음";
+  }catch(e){}
+}
+
+let seenEvents = new Set();
+async function refreshEvents(){
+  try{
+    const events = await jget("/api/system/events");
+    const box = document.getElementById("event-log");
+    const recent = events.slice(-40).reverse();
+    box.innerHTML = recent.map(e => {
+      const evName = e.event || Object.keys(e)[0] || "event";
+      return `<div class="log-item"><span class="ev">${evName}</span> ${JSON.stringify(e.data||e)}</div>`;
+    }).join("");
+  }catch(e){}
+}
+
+document.querySelectorAll("[data-act]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try{ await jpost(`/api/amr/${selectedAmrId}/${btn.dataset.act}`); }
+    catch(e){ console.error(e); }
+    finally{ btn.disabled = false; }
+  });
+});
+
+document.getElementById("run-btn").addEventListener("click", async () => {
+  const scenarioId = Number(document.getElementById("scenario-select").value);
+  if(!scenarioId) return;
+  try{ await jpost("/api/run/start", {amr_id: selectedAmrId, scenario_id: scenarioId}); }
+  catch(e){ console.error(e); }
+});
+
+document.getElementById("amr-select").addEventListener("change", (e) => {
+  selectedAmrId = Number(e.target.value);
+});
+
+async function boot(){
+  await refreshAmrList();
+  await refreshScenarios();
+  setInterval(refreshStatus, 1000);
+  setInterval(refreshActiveRun, 2000);
+  setInterval(refreshEvents, 2000);
+  setInterval(refreshAmrList, 5000);
+  refreshStatus(); refreshActiveRun(); refreshEvents();
+}
+boot();
+</script>
+</body>
+</html>

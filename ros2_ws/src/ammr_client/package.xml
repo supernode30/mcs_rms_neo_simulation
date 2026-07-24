@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ammr_client</name>
+  <version>0.4.0</version>
+  <description>
+    MCS 가 호스팅하는 AMMR TCP 서버(:7000)에 접속해서 0x1A(메인제어기)/0x1B(AMR)/
+    0x1C(로봇팔) 를 하나의 연결로 다중화 처리하는 브릿지 노드.
+    0x1A/0x1C 는 ROS2 토픽(v_mc/v_arm 패키지)과, 0x1B 는 Hills UDP(:17804/:17800)와
+    직접 통신한다.
+  </description>
+  <maintainer email="dev@example.com">AMMR dev team</maintainer>
+  <license>Proprietary</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>ammr_protocol_common</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
